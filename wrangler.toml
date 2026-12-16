@@ -1,7 +1,8 @@
 name = "nexora-studio"
-main = "src/index.js"          # مسیر فایل اسکریپت Worker
-compatibility_date = "2025-10-11"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
 
 [assets]
-directory = "./dist"           # مسیر پوشهٔ خروجی build (مثلاً dist یا public)
-binding = "ASSETS"             # نام Binding برای دسترسی به فایل‌های استاتیک
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
