@@ -1,0 +1,200 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'kianroodaki@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Entity Validators
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'plan', 'isPro', 'watchlistIds', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'plan', 'isPro', 'watchlistIds', 'telegramChatId', 'lastOrderId', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.plan in ['free', 'pro', 'business']
+        && data.isPro is bool
+        && data.watchlistIds is list && data.watchlistIds.size() <= 30
+        && (data.watchlistIds.size() == 0 || (data.watchlistIds[0] is string && data.watchlistIds[0].size() <= 64))
+        && (!('telegramChatId' in data) || (data.telegramChatId is string && data.telegramChatId.size() <= 64))
+        && (!('lastOrderId' in data) || isValidId(data.lastOrderId))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['ownerId', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'email', 'contact', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && (!('contact' in data) || (data.contact is string && data.contact.size() <= 120))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAlert(data, userId) {
+      return data.keys().hasAll(['ownerId', 'assetId', 'symbol', 'nameFa', 'condition', 'targetPrice', 'channel', 'triggered', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'assetId', 'symbol', 'nameFa', 'condition', 'targetPrice', 'channel', 'triggered', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && isValidId(data.assetId) && data.assetId.size() <= 64
+        && data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 32
+        && data.nameFa is string && data.nameFa.size() >= 1 && data.nameFa.size() <= 100
+        && data.condition in ['above', 'below']
+        && data.targetPrice is number && data.targetPrice > 0
+        && data.channel in ['telegram', 'sms', 'webhook']
+        && data.triggered is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHolding(data, userId) {
+      return data.keys().hasAll(['ownerId', 'assetId', 'amount', 'avgBuyPrice', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'assetId', 'amount', 'avgBuyPrice', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && isValidId(data.assetId) && data.assetId.size() <= 64
+        && data.amount is number && data.amount > 0
+        && data.avgBuyPrice is number && data.avgBuyPrice > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['ownerId', 'invoiceId', 'planName', 'billingCycle', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'invoiceId', 'planName', 'billingCycle', 'status', 'createdAt'])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.invoiceId is string && data.invoiceId.matches('^NX-[0-9]{4,12}$')
+        && data.planName is string && data.planName.size() >= 2 && data.planName.size() <= 100
+        && data.billingCycle in ['monthly', 'annual']
+        && data.status in ['activated']
+        && data.createdAt is timestamp;
+    }
+
+    // Connection healthcheck doc (no PII)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // /admins/{adminId}: locked down from client escalation
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list, write: if false;
+    }
+
+    // /users/{userId}: non-PII workspace doc
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().plan == 'free'
+        && incoming().isPro == false;
+      allow update: if isValidId(userId) && isSignedIn()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'watchlistIds', 'telegramChatId', 'updatedAt'])) ||
+          (isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'isPro', 'lastOrderId', 'updatedAt'])
+            && 'lastOrderId' in incoming()
+            && existsAfter(/databases/$(database)/documents/orders/$(incoming().lastOrderId))
+            && getAfter(/databases/$(database)/documents/orders/$(incoming().lastOrderId)).data.ownerId == request.auth.uid)
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create, update: if isValidId(userId) && isValidId(docId) && docId == 'info'
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User alerts subcollection
+      match /alerts/{alertId} {
+        allow get: if isValidId(userId) && isValidId(alertId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(alertId) && isOwner(userId)
+          && isValidAlert(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(alertId) && isOwner(userId)
+          && isValidAlert(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['triggered', 'targetPrice', 'condition', 'channel', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(alertId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User portfolio holdings subcollection
+      match /holdings/{holdingId} {
+        allow get: if isValidId(userId) && isValidId(holdingId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(holdingId) && isOwner(userId)
+          && isValidHolding(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(holdingId) && isOwner(userId)
+          && isValidHolding(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['amount', 'avgBuyPrice', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(holdingId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // /orders/{orderId}: subscription invoices (terminal state locked)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(orderId) && isSignedIn()
+        && isValidOrder(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA — پایانه هوشمند بازارهای مالی",
+  "description": "پلتفرم جامع رصد لحظه‌ای ارز، طلا و سکه، رمزارزها، بورس ایران و کالاهای جهانی همراه با ابزارهای آربیتراژ، تحلیل حباب و زیرساخت درآمدزایی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

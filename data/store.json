@@ -1,0 +1,205 @@
+{
+  "assetConfigs": {},
+  "customAssets": [],
+  "academyArticles": [
+    {
+      "id": "ac-1",
+      "title": "فرمول محاسبه حباب سکه امامی و زمان طلایی خرید و فروش",
+      "category": "طلا و سکه",
+      "level": "مقدماتی",
+      "readMinutes": 6,
+      "summary": "چگونه ارزش ذاتی سکه را از روی انس جهانی و دلار آزاد محاسبه کنیم و از خرید در سقف حباب جلوگیری کنیم؟",
+      "sections": [
+        {
+          "heading": "۱. وزن و عیار استاندارد سکه امامی",
+          "body": "سکه تمام بهار آزادی طرح جدید (امامی) دارای وزن ۸.۱۳۳ گرم با عیار ۹۰۰ در هزار (۲۱.۶ عیار) است. بنابراین مقدار طلای خالص ۲۴ عیار موجود در هر قطعه سکه دقیقاً ۷.۳۱۹۷ گرم است."
+        },
+        {
+          "heading": "۲. فرمول ارزش ذاتی سکه",
+          "body": "برای محاسبه ارزش ذاتی کافی است قیمت انس جهانی طلا را بر ۳۱.۱۰۳۵ تقسیم کنید تا قیمت یک گرم طلای ۲۴ عیار به دلار به دست آید، سپس در نرخ دلار آزاد و عدد ۷.۳۱۹۷ ضرب کرده و هزینه ضرب را اضافه کنید."
+        },
+        {
+          "heading": "۳. تحلیل درصد حباب در تصمیم‌گیری",
+          "body": "در شرایط عادی بازار ایران، حباب سکه امامی بین ۸ تا ۱۴ درصد نوسان دارد. زمانی که حباب به بالای ۲۰ درصد می‌رسد ریسک اصلاح قیمت بیشتر از طلای آب‌شده است و خرید طلای ۱۸ عیار یا آب‌شده منطقی‌تر خواهد بود."
+        }
+      ],
+      "keyTakeaway": "هر زمان حباب سکه امامی از میانگین تاریخی ۱۴٪ فراتر رفت، تبدیل بخشی از سکه به طلای ۱۸ عیار بدون حباب ریسک سبد را کاهش می‌دهد.",
+      "publishedAt": "۱۴۰۵/۰۹/۲۰"
+    },
+    {
+      "id": "ac-2",
+      "title": "آربیتراژ تتر و دلار آزاد؛ چرا گاهی تتر از دلار گران‌تر می‌شود؟",
+      "category": "ارز و رمزارز",
+      "level": "متوسط",
+      "readMinutes": 5,
+      "summary": "بررسی شکاف قیمتی USDT و دلار کاغذی در صرافی‌های ایرانی و نحوه استفاده از آن برای انتقال کم‌هزینه سرمایه.",
+      "sections": [
+        {
+          "heading": "۱. ماهیت دو بازار متفاوت",
+          "body": "تتر (USDT) در بازار رمزارزها به‌صورت ۲۴ ساعته و ۷ روز هفته معامله می‌شود، در حالی که بازار ارز کاغذی محدود به ساعات اداری است. در تعطیلات آخر هفته یا شوک‌های خبری، تتر سریع‌تر از دلار کاغذی واکنش نشان می‌دهد."
+        },
+        {
+          "heading": "۲. محدوده متعادل شکاف (Spread)",
+          "body": "اختلاف قیمت تتر نسبت به دلار آزاد به‌طور معمول بین ۰.۵ تا ۲ درصد است. اگر این شکاف منفی شود یا به صفر برسد، خرید تتر برای پوشش ریسک ارزی نسبت به اسکناس کاغذی مزیت نقدشوندگی بیشتری دارد."
+        }
+      ],
+      "keyTakeaway": "رصد هم‌زمان نرخ تتر در والکس/نوبیتکس و دلار آزاد در TGJU بهترین شاخص پیش‌نگر جهت حرکت کوتاه‌مدت بازار ارز است.",
+      "publishedAt": "۱۴۰۵/۰۹/۱۸"
+    },
+    {
+      "id": "ac-3",
+      "title": "رابطه انس جهانی، مس لندن و شاخص کل بورس ایران",
+      "category": "بورس و کامودیتی",
+      "level": "تخصصی",
+      "readMinutes": 7,
+      "summary": "بیش از ۶۰ درصد ارزش بازار بورس تهران را شرکت‌های کامودیتی‌محور تشکیل می‌دهند؛ نرخ‌های جهانی چگونه بر فولاد و فملی اثر می‌گذارند؟",
+      "sections": [
+        {
+          "heading": "۱. اهرم دوگانه قیمت جهانی و نرخ تسعیر ارز",
+          "body": "درآمد شرکت‌هایی مانند ملی مس (فملی)، فولاد مبارکه و پالایشگاه‌ها مستقیماً حاصل ضرب قیمت جهانی محصول (مس LME، اسلب، کرک اسپرد نفت) در نرخ دلار توافقی/نیما است."
+        },
+        {
+          "heading": "۲. همبستگی مس و سهم فملی",
+          "body": "رشد پایدار قیمت جهانی مس در بورس فلزات لندن یا کامکس، معمولاً با تأخیر ۱ تا ۲ هفته‌ای خود را در تقاضای سهام گروه فلزات اساسی بورس تهران نشان می‌دهد."
+        }
+      ],
+      "keyTakeaway": "قبل از خرید سهام دلاری بورس تهران، هم‌زمان نمودار نفت برنت، مس جهانی و دلار را در داشبورد تحلیل بررسی کنید.",
+      "publishedAt": "۱۴۰۵/۰۹/۱۴"
+    },
+    {
+      "id": "ac-4",
+      "title": "راهنمای اتصال سایت طلافروشی و ربات تلگرام به API نکسورا",
+      "category": "توسعه و کسب‌وکار",
+      "level": "مقدماتی",
+      "readMinutes": 4,
+      "summary": "چگونه در کمتر از ۵ دقیقه قیمت لحظه‌ای طلای ۱۸ عیار، سکه و ارز را در فروشگاه آنلاین یا ربات تلگرام نمایش دهید.",
+      "sections": [
+        {
+          "heading": "۱. دریافت کلید API اختصاصی",
+          "body": "از بخش «کسب درآمد و API» نام فروشگاه یا دامنه خود را وارد کرده و کلید اختصاصی با پیشوند nx_live دریافت کنید."
+        },
+        {
+          "heading": "۲. فراخوانی استاندارد JSON",
+          "body": "با ارسال درخواست GET به مسیر /api/v1/ticker?market=gold و قرار دادن کلید در هدر x-api-key، نرخ دقیق طلا، مثقال، سکه و ارزش ذاتی بدون حباب را دریافت می‌کنید."
+        }
+      ],
+      "keyTakeaway": "استفاده از کش ۴۵ ثانیه‌ای در سمت کلاینت باعث می‌شود در پلن پایه نیز بیش از هزار بازدید هم‌زمان را پشتیبانی کنید.",
+      "publishedAt": "۱۴۰۵/۰۹/۱۰"
+    }
+  ],
+  "apiKeys": [
+    {
+      "id": "key-seed-1",
+      "key": "nx_live_zarnegar_8a91c4f022",
+      "businessName": "گالری طلای زرنگار",
+      "tier": "growth",
+      "rateLimitPerMin": 600,
+      "active": true,
+      "createdAt": "2026-12-11T21:19:23.284Z"
+    },
+    {
+      "id": "key-seed-2",
+      "key": "nx_live_sarafipars_3b17e904d1",
+      "businessName": "صرافی پارس دیجیتال",
+      "tier": "enterprise",
+      "rateLimitPerMin": 5000,
+      "active": true,
+      "createdAt": "2026-12-13T21:19:23.285Z"
+    }
+  ],
+  "orders": [
+    {
+      "invoiceId": "NX-259943",
+      "planName": "نکسورا پرو",
+      "tier": "pro",
+      "billingCycle": "monthly",
+      "amountToman": 290000,
+      "contact": "@test_buyer",
+      "status": "cancelled",
+      "activatedAt": "2026-12-16T14:53:08.642Z",
+      "invoiceEmailSent": false,
+      "ownerTelegramHandle": "Named_kian",
+      "telegramMessage": "سلام، درخواست خرید و فعال‌سازی اشتراک NEXORA دارم:\n• اشتراک درخواستی: نکسورا پرو\n• دوره: ماهانه\n• مبلغ قابل پرداخت: ۲۹۰٬۰۰۰ تومان\n• کد پیگیری سفارش: NX-259943\n• مشخصات خریدار: @test_buyer"
+    },
+    {
+      "invoiceId": "NX-788620",
+      "planName": "نکسورا پرو",
+      "billingCycle": "annual",
+      "contact": "kianroodaki@gmail.com",
+      "status": "activated",
+      "activatedAt": "2026-12-16T11:35:51.136Z"
+    },
+    {
+      "invoiceId": "NX-641850",
+      "planName": "نکسورا پرو",
+      "billingCycle": "annual",
+      "contact": "09021480550",
+      "status": "activated",
+      "activatedAt": "2026-12-14T21:19:26.983Z"
+    },
+    {
+      "invoiceId": "NX-482910",
+      "planName": "میز تجاری (Business)",
+      "billingCycle": "annual",
+      "contact": "info@zarnegar.ir",
+      "status": "activated",
+      "activatedAt": "2026-12-12T21:19:23.285Z"
+    }
+  ],
+  "telegramDispatches": [
+    {
+      "id": "tg-1797420969452",
+      "targetChatId": "1134506541",
+      "kind": "test_brief",
+      "status": "sent",
+      "summary": "دلار 285,890 ت · سکه 254,285,000 ت (حباب 3.34%)",
+      "sentAt": "2026-12-16T11:36:09.452Z"
+    }
+  ],
+  "telegramAutomation": {
+    "autoBroadcastEnabled": false,
+    "intervalMinutes": 30,
+    "targetChatId": "",
+    "includeSiteCta": true,
+    "lastAutoBroadcastAt": null
+  },
+  "newsletterSubscribers": [],
+  "newsletterDispatches": [
+    {
+      "id": "nl-tst-1797421651968",
+      "targetMaskedEmail": "ki***@gmail.com",
+      "kind": "test_digest",
+      "status": "sent",
+      "subject": "گزارش هفتگی حباب طلا و نرخ ارز نکسورا · ۲۵ آذر ۱۴۰۵",
+      "sentAt": "2026-12-16T11:47:31.890Z"
+    },
+    {
+      "id": "nl-tst-1797421643617",
+      "targetMaskedEmail": "ki***@gmail.com",
+      "kind": "test_digest",
+      "status": "sent",
+      "subject": "گزارش هفتگی حباب طلا و نرخ ارز نکسورا · ۲۵ آذر ۱۴۰۵",
+      "sentAt": "2026-12-16T11:47:23.484Z"
+    }
+  ],
+  "newsletterAutomation": {
+    "weeklyAutoEnabled": true,
+    "dayOfWeek": 5,
+    "hourTehran": 9,
+    "lastWeeklyBroadcastAt": null
+  },
+  "subscriptionConfig": {
+    "proMonthlyToman": 290000,
+    "proAnnualMonthlyToman": 210000,
+    "businessMonthlyToman": 990000,
+    "businessAnnualMonthlyToman": 690000,
+    "freeWatchlistLimit": 5,
+    "freeAlertsLimit": 2,
+    "sendInvoiceEmail": true,
+    "ownerTelegramHandle": "Named_kian"
+  },
+  "storefronts": [],
+  "sponsors": [],
+  "botRequests": [],
+  "cmsContent": {}
+}
